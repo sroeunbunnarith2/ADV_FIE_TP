@@ -1,0 +1,27 @@
+services:
+  khmer-tts:
+    build:
+      context: .
+      args:
+        MODEL_A_ID: facebook/mms-tts-khm
+    container_name: khmer-tts-studio
+    ports:
+      - "8501:8501"
+    volumes:
+      # Put your fine-tuned checkpoint in ./models/mms-tts-khm-finetuned
+      - ./models:/app/models:ro
+    environment:
+      MODEL_A_ID: facebook/mms-tts-khm
+      MODEL_B_PATH: /app/models/mms-tts-khm-finetuned
+    restart: unless-stopped
+
+    # GPU (optional): the Dockerfile installs CPU-only PyTorch. For GPU inference, replace that
+    # line with a CUDA wheel (e.g. --index-url https://download.pytorch.org/whl/cu121), install the
+    # NVIDIA Container Toolkit on the host, then uncomment:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

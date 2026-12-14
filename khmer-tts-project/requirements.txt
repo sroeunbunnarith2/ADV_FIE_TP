@@ -1,0 +1,10 @@
+streamlit>=1.35
+torch>=2.1
+transformers>=4.40
+scipy
+numpy
+librosa
+matplotlib
+soundfile
+safetensors
+sentencepiece
