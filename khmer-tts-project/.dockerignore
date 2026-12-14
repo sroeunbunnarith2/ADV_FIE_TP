@@ -1,0 +1,12 @@
+.git
+.gitignore
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.ipynb
+.ipynb_checkpoints/
+models/
+*.wav
+outputs/
+README.md
